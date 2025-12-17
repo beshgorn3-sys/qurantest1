@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار القرآن الكريم</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ======================= شريط التنقل العلوي ======================= -->
+    <nav class="navbar">
+        <div class="nav-brand">اختبار القرآن</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-target="setup-area">الاختبار</a>
+            <a href="#" class="nav-link" data-target="leaderboard-area">لوحة الصدارة</a>
+            <a href="#" class="nav-link" data-target="profile-area">ملفي الشخصي</a>
+        </div>
+    </nav>
+
+    <!-- ======================= المحتوى الرئيسي للتطبيق ======================= -->
+    <main id="main-content">
+
+        <!-- 1. صفحة إعداد الاختبار (الرئيسية ) -->
+        <div id="setup-area" class="page-content active">
+            <div class="container">
+                <h1>إعدادات الاختبار</h1>
+                <div class="form-group">
+                    <label for="name">اسم المستخدم:</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك هنا" required>
+                </div>
+                <div class="form-group">
+                    <label for="qari">اختر القارئ:</label>
+                    <select id="qari">
+                        <option value="ar.alafasy">مشاري راشد العفاسي</option>
+                        <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+                        <option value="ar.abdullahbasfar">عبدالله بصفر</option>
+                        <option value="ar.ahmedajamy">أحمد بن علي العجمي</option>
+                        <option value="ar.saoodshuraym">سعود الشريم</option>
+                        <option value="ar.sudais">عبدالرحمن السديس</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="test-type">نوع الاختبار:</label>
+                    <select id="test-type">
+                        <option value="page">حسب رقم الصفحة</option>
+                        <option value="surah">حسب السورة</option>
+                        <option value="juz">حسب الجزء</option>
+                        <option value="challenge">إنشاء تحدي (نطاق آيات)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="test-value-group">
+                    <label for="test-value">رقم الصفحة / السورة / الجزء:</label>
+                    <input type="number" id="test-value" value="1" min="1">
+                </div>
+                <div class="form-group hidden" id="challenge-options-group">
+                    <label>نطاق آيات التحدي (باستخدام الرقم العالمي للآية):</label>
+                    <div class="range-inputs">
+                        <input type="number" id="challenge-start" placeholder="آية البداية (مثال: 255)">
+                        <input type="number" id="challenge-end" placeholder="آية النهاية (مثال: 260)">
+                    </div>
+                </div>
+                <button id="start-btn">ابدأ الاختبار</button>
+            </div>
+        </div>
+
+        <!-- 2. صفحة الاختبار الفعلي -->
+        <div id="quiz-area" class="page-content" style="display: none;">
+            <div class="container">
+                <div class="quiz-header">
+                    <h2 id="progress-indicator"></h2>
+                </div>
+                <div id="question-container">
+                    <!-- سيتم إدراج الأسئلة هنا بواسطة JavaScript -->
+                </div>
+                <button id="next-question-btn" class="hidden">السؤال التالي</button>
+            </div>
+        </div>
+
+        <!-- 3. صفحة عرض النتيجة -->
+        <div id="result-area" class="page-content" style="display: none;">
+            <div class="container">
+                <h2>انتهى الاختبار!</h2>
+                <h3 id="score"></h3>
+                <p id="feedback"></p>
+                <div id="challenge-link-container" class="hidden">
+                    <label for="challenge-link-input">رابط التحدي (شاركه مع أصدقائك):</label>
+                    <input type="text" id="challenge-link-input" readonly>
+                    <button id="copy-challenge-link-btn">نسخ الرابط</button>
+                </div>
+                <button id="restart-btn">العودة للبداية</button>
+            </div>
+        </div>
+
+        <!-- 4. صفحة لوحة الصدارة -->
+        <div id="leaderboard-area" class="page-content">
+            <div class="container">
+                <h1>لوحة الصدارة</h1>
+                <p>قائمة المستخدمين الأكثر تحقيقاً للعلامات الكاملة.</p>
+                <div id="leaderboard-table-container">
+                    <!-- سيتم إدراج جدول لوحة الصدارة هنا -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. صفحة الملف الشخصي -->
+        <div id="profile-area" class="page-content">
+            <div class="container">
+                <h1>ملفي الشخصي</h1>
+                <h2>إحصائيات الأداء</h2>
+                <div id="profile-stats-container" class="badges-grid">
+                    <!-- سيتم إدراج إحصائيات المستخدم هنا -->
+                </div>
+                <h2 style="margin-top: 30px;">الأوسمة المحققة</h2>
+                <div id="profile-badges-container">
+                    <!-- سيتم إدراج أوسمة المستخدم هنا -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- مؤشر التحميل -->
+    <div id="loading" style="display: none;">
+        جاري تحضير الاختبار...
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

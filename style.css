@@ -1,0 +1,232 @@
+/* ====================================================================
+// == ملف الأنماط (style.css) - نسخة الميزات المتقدمة والنهائية
+// ==================================================================== */
+
+/* --- إعدادات عامة --- */
+:root {
+    --primary-color: #28a745; /* أخضر */
+    --primary-hover: #218838;
+    --secondary-color: #007bff; /* أزرق */
+    --secondary-hover: #0056b3;
+    --light-gray: #f4f4f9;
+    --dark-gray: #34495e;
+    --text-color: #333;
+    --border-color: #e0e0e0;
+    --white-color: #ffffff;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Noto Naskh Arabic', 'Amiri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--light-gray);
+    color: var(--text-color);
+    margin: 0;
+    padding-top: 80px; /* لإعطاء مساحة لشريط التنقل الثابت */
+    line-height: 1.6;
+}
+
+main#main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- شريط التنقل --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white-color);
+    padding: 0 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 90%;
+    height: 60px;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--dark-gray);
+    font-weight: 500;
+    padding: 20px 5px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- الحاوية الرئيسية ومحتوى الصفحات --- */
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--white-color);
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.page-content {
+    display: none; /* إخفاء كل الصفحات بشكل افتراضي */
+}
+
+.page-content.active {
+    display: block; /* إظهار الصفحة النشطة فقط */
+}
+
+/* --- العناوين والنصوص --- */
+h1, h2, h3 {
+    color: var(--dark-gray);
+    text-align: center;
+    margin-bottom: 20px;
+}
+h1 { font-size: 2em; }
+h2 { font-size: 1.75em; }
+h3 { font-size: 1.4em; margin-top: 0; }
+p { color: #555; }
+
+/* --- نماذج الإدخال --- */
+.form-group { margin-bottom: 18px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; color: #495057; }
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+.range-inputs { display: flex; gap: 10px; }
+
+/* --- الأزرار --- */
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+button:hover { background-color: var(--primary-hover); }
+button:active { transform: translateY(1px); }
+#next-question-btn { margin-top: 20px; background-color: var(--secondary-color); }
+#next-question-btn:hover { background-color: var(--secondary-hover); }
+#restart-btn, #copy-challenge-link-btn { background-color: #6c757d; margin-top: 10px; }
+#restart-btn:hover, #copy-challenge-link-btn:hover { background-color: #5a6268; }
+.hidden { display: none !important; }
+
+/* --- منطقة الاختبار --- */
+.quiz-header { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+#progress-indicator { text-align: center; font-weight: 500; color: #6c757d; }
+#question-container { padding: 15px 0; }
+.question-text { font-size: 1.5em; line-height: 1.8; text-align: center; margin: 20px 0; font-family: 'Amiri', 'Noto Naskh Arabic', serif; }
+audio { width: 100%; margin-top: 15px; }
+hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
+
+/* --- أنماط الخيارات العامة --- */
+.option-div { padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; background: #f8f9fa; margin-top: 10px; cursor: pointer; transition: all 0.2s; text-align: right; font-size: 1.1em; }
+.option-div:hover { border-color: var(--secondary-color); background-color: #e9ecef; }
+.option-div.correct, .option-button.correct { background-color: #d4edda !important; border-color: var(--primary-color) !important; color: #155724 !important; font-weight: bold; }
+.option-div.incorrect, .option-button.incorrect { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important; font-weight: bold; }
+.correct-answer-feedback { margin-top: 15px; padding: 10px; background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; border-radius: 8px; text-align: center; }
+
+/* --- أنماط أسئلة الترتيب (Scrambled Words & Order Sequence) --- */
+.scrambled-options, .sequence-options { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px; padding: 10px; }
+.scrambled-word, .sequence-option { padding: 10px 15px; background: #6c757d; color: white; border-radius: 20px; cursor: pointer; border: none; font-size: 1em; transition: background-color 0.2s; }
+.scrambled-word:hover, .sequence-option:hover { background-color: #5a6268; }
+.scrambled-word:disabled, .sequence-option:disabled { background: #e9ecef; color: #6c757d; cursor: not-allowed; opacity: 0.7; }
+.scrambled-answer, .sequence-answer { min-height: 60px; padding: 15px; border: 2px dashed #ced4da; border-radius: 8px; text-align: center; font-size: 1.2em; margin: 20px 0; color: #495057; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+.sequence-answer .option-div { cursor: default; width: 100%; }
+.sequence-answer .option-div:hover { border-color: #e0e0e0; background-color: #f8f9fa; }
+
+/* --- أنماط سؤال تحديد الموقع (Locate Position) --- */
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 15px; margin-top: 20px; }
+.option-button { padding: 20px; font-size: 1.5em; font-weight: bold; background-color: var(--secondary-color); color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.2s, transform 0.1s; }
+.option-button:hover { background-color: var(--secondary-hover); }
+.option-button:active { transform: scale(0.95); }
+
+/* --- أنماط لوحة الصدارة والملف الشخصي --- */
+#leaderboard-table-container, #profile-stats-container { margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; text-align: center; }
+th, td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); }
+th { background-color: #f2f2f2; font-weight: 600; color: var(--dark-gray); }
+tr:nth-child(even) { background-color: #f8f9fa; }
+tr:hover { background-color: #e9ecef; }
+td.rank { font-weight: bold; font-size: 1.2em; color: var(--primary-color); }
+
+.stat-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+.stat-card .stat-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.stat-card .stat-label {
+    font-size: 1em;
+    color: #6c757d;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--white-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.badge-icon { font-size: 3em; color: #ffd700; }
+.badge-name { font-weight: 500; margin-top: 5px; font-size: 0.9em; }
+
+/* --- مؤشر التحميل --- */
+#loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; font-size: 1.5em; color: var(--dark-gray); }
